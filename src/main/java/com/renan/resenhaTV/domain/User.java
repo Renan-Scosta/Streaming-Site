@@ -1,5 +1,6 @@
 package com.renan.resenhaTV.domain;
 
+import com.renan.resenhaTV.validation.Password;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Pattern;
@@ -29,7 +30,7 @@ public class User {
     private String email;
 
     @Column(nullable = false)
-    @Pattern(regexp = "^(?=.*[A-Z])(?=.*[0-9]).{8,20}$")
+    @Password
     private String password;
 
     @Column(nullable = false)
